@@ -6,11 +6,12 @@
 
     <meta
         name="description"
-        content="AccessEase - An interactive HCI prototype for learning accessibility and mobile design."
+        content="InteractAble - An interactive prototype for learning accessibility and mobile design."
     >
 
-    <title>AccessEase | Accessibility & Mobile Design</title>
+    <title>InteractAble | Accessibility & Mobile Design</title>
 
+    <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -28,12 +29,18 @@
     <header class="site-header">
         <div class="header-container">
 
-            <a href="#home" class="brand" aria-label="AccessEase Home">
-                <span class="brand-mark" aria-hidden="true">A</span>
+            <a href="#home" class="brand" aria-label="InteractAble Home">
+                <img
+                    src="images/logo.png"
+                    alt=""
+                    class="brand-logo"
+                    width="52"
+                    height="52"
+                >
 
                 <span class="brand-text">
-                    <strong>AccessEase</strong>
-                    <small>Accessibility & Mobile Design</small>
+                    <strong>InteractAble</strong>
+                    <small>Accessibility & Mobile Design Lab</small>
                 </span>
             </a>
 
@@ -78,7 +85,6 @@
             <div class="container hero-grid">
 
                 <div class="hero-content">
-                    <p class="eyebrow">Human-Computer Interaction Prototype</p>
 
                     <h1>
                         Experience better
@@ -86,7 +92,7 @@
                     </h1>
 
                     <p class="hero-description">
-                        AccessEase is an interactive learning prototype that
+                        InteractAble is an interactive learning prototype that
                         demonstrates how accessibility and user-centered design
                         can improve digital interfaces.
                     </p>
@@ -108,7 +114,7 @@
                 </div>
 
 
-                <div class="hero-preview" aria-label="AccessEase preview">
+                <div class="hero-preview" aria-hidden="true">
                     <div class="preview-window">
 
                         <div class="preview-topbar">
@@ -236,7 +242,7 @@
                 <!-- =============================================
                      01 VISUAL ACCESSIBILITY
                 ============================================== -->
-                <article class="demo-section">
+                <article class="demo-section" id="lab-visual">
 
                     <div class="demo-heading">
                         <span class="demo-number">01</span>
@@ -256,21 +262,95 @@
 
                     <div class="visual-demo demo-box">
 
-                        <div class="sample-image" role="img"
-                            aria-label="Illustration of a student using a laptop at a desk">
-                            <div class="image-placeholder">
-                                <span aria-hidden="true">▧</span>
-                                <strong>Sample Image</strong>
-                                <small>Student using a laptop</small>
+                        <div
+                            class="sample-image"
+                            id="sample-image"
+                            role="img"
+                            aria-label="A student sitting at a desk while using a laptop to access an online learning website."
+                        >
+                            <svg
+                                class="sample-illustration"
+                                viewBox="0 0 320 220"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <rect x="18" y="18" width="284" height="184" rx="16" class="illus-bg"></rect>
+                                <!-- Window / Learning backdrop -->
+                                <rect x="44" y="36" width="92" height="54" rx="8" class="illus-card"></rect>
+                                <line x1="56" y1="52" x2="112" y2="52" class="illus-stroke-soft" stroke-width="4" stroke-linecap="round"></line>
+                                <line x1="56" y1="66" x2="96" y2="66" class="illus-stroke-soft" stroke-width="4" stroke-linecap="round"></line>
+                                <!-- Desk -->
+                                <rect x="40" y="156" width="240" height="12" rx="6" class="illus-desk"></rect>
+                                <rect x="64" y="168" width="10" height="22" rx="3" class="illus-desk-leg"></rect>
+                                <rect x="246" y="168" width="10" height="22" rx="3" class="illus-desk-leg"></rect>
+                                <!-- Student -->
+                                <circle cx="114" cy="94" r="18" class="illus-person"></circle>
+                                <path d="M84 156 C84 128, 144 128, 144 156 Z" class="illus-shirt"></path>
+                                <path d="M126 138 L162 146" class="illus-arm" stroke-width="10" stroke-linecap="round"></path>
+                                <!-- Laptop -->
+                                <polygon points="164,146 238,146 250,156 154,156" class="illus-laptop-base"></polygon>
+                                <rect x="172" y="96" width="68" height="48" rx="6" class="illus-laptop-screen"></rect>
+                                <rect x="180" y="106" width="52" height="10" rx="3" class="illus-accent"></rect>
+                                <line x1="180" y1="124" x2="224" y2="124" class="illus-screen-line" stroke-width="3" stroke-linecap="round"></line>
+                                <line x1="180" y1="133" x2="212" y2="133" class="illus-screen-line" stroke-width="3" stroke-linecap="round"></line>
+                            </svg>
+
+                            <div class="sample-image-overlay" id="sample-image-overlay" hidden>
+                                <strong>Image Not Visible</strong>
+                                <span id="sample-image-overlay-text">
+                                    Without alt text, a non-visual user only hears the filename.
+                                </span>
                             </div>
                         </div>
 
                         <div class="demo-content">
-                            <p class="demo-label">Image description</p>
+                            <p class="demo-label">Compare Alt Text Quality</p>
 
-                            <p class="alt-example">
-                                “A student sitting at a desk while using a laptop
-                                to access an online learning website.”
+                            <div
+                                class="alt-mode-group"
+                                role="group"
+                                aria-label="Alternative text mode"
+                            >
+                                <button
+                                    type="button"
+                                    class="button secondary-button alt-mode-button"
+                                    data-alt-mode="none"
+                                    aria-pressed="false"
+                                >
+                                    No Alt Text
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="button secondary-button alt-mode-button"
+                                    data-alt-mode="vague"
+                                    aria-pressed="false"
+                                >
+                                    Vague Alt Text
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="button primary-button alt-mode-button is-selected"
+                                    data-alt-mode="good"
+                                    aria-pressed="true"
+                                >
+                                    Meaningful Alt Text
+                                </button>
+                            </div>
+
+                            <div class="alt-code-preview">
+                                <span class="alt-code-label">HTML attribute:</span>
+                                <code id="alt-code-text">alt="A student sitting at a desk while using a laptop to access an online learning website."</code>
+                            </div>
+
+                            <p
+                                class="alt-example"
+                                id="alt-screenreader-output"
+                                role="status"
+                                aria-live="polite"
+                            >
+                                Screen reader announces: “A student sitting at a desk while using a laptop to access an online learning website.”
                             </p>
 
                             <button
@@ -292,8 +372,9 @@
 
                                 <p>
                                     A meaningful description communicates
-                                    important visual information to users who
-                                    cannot see the image.
+                                    important visual information and context to
+                                    users who rely on screen readers or cannot
+                                    load the image.
                                 </p>
                             </div>
                         </div>
@@ -305,7 +386,7 @@
                 <!-- =============================================
                      02 HEARING ACCESSIBILITY
                 ============================================== -->
-                <article class="demo-section">
+                <article class="demo-section" id="lab-hearing">
 
                     <div class="demo-heading">
                         <span class="demo-number">02</span>
@@ -324,23 +405,81 @@
 
                     <div class="hearing-demo demo-box">
 
-                        <div class="mock-video">
+                        <div class="mock-video" id="mock-video">
 
                             <div class="video-screen">
-                                <div class="play-symbol" aria-hidden="true">
-                                    ▶
+                                <div class="video-top-badge">
+                                    <span aria-hidden="true">🔇</span>
+                                    <span>Audio Muted Simulation</span>
                                 </div>
 
-                                <p>Campus Announcement</p>
+                                <button
+                                    type="button"
+                                    class="play-symbol"
+                                    id="video-screen-play"
+                                    aria-label="Play campus announcement simulation"
+                                >
+                                    <span id="play-symbol-icon" aria-hidden="true">▶</span>
+                                </button>
+
+                                <p class="video-title">Campus Announcement</p>
+
+                                <div
+                                    class="sound-bars"
+                                    id="sound-bars"
+                                    aria-hidden="true"
+                                >
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
 
                                 <div
                                     class="caption-display"
                                     id="caption-display"
                                     aria-live="polite"
                                 ></div>
+
+                                <div class="video-progress-bar-row">
+                                    <div
+                                        class="video-progress-track"
+                                        role="progressbar"
+                                        aria-label="Announcement playback progress"
+                                        aria-valuemin="0"
+                                        aria-valuemax="12"
+                                        aria-valuenow="0"
+                                        id="video-progressbar"
+                                    >
+                                        <div
+                                            class="video-progress-fill"
+                                            id="video-progress-fill"
+                                        ></div>
+                                    </div>
+
+                                    <span class="video-time" id="video-time">0:00 / 0:12</span>
+                                </div>
                             </div>
 
                             <div class="video-controls">
+                                <button
+                                    type="button"
+                                    class="button primary-button"
+                                    id="video-play-toggle"
+                                    aria-pressed="false"
+                                >
+                                    Play Announcement
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="button secondary-button"
+                                    id="video-restart"
+                                >
+                                    Restart
+                                </button>
+
                                 <button
                                     type="button"
                                     class="button secondary-button"
@@ -361,20 +500,35 @@
                                 </button>
                             </div>
 
+                            <p
+                                class="video-status-line"
+                                id="video-status"
+                                role="status"
+                                aria-live="polite"
+                            >
+                                Audio is muted. Press Play Announcement with or without captions to compare.
+                            </p>
+
                         </div>
 
 
                         <div class="transcript" id="transcript" hidden>
                             <h4>Transcript</h4>
 
-                            <p>
+                            <p data-cue-index="0">
                                 Welcome to the campus announcement.
+                            </p>
+
+                            <p data-cue-index="1">
                                 Enrollment for the first semester begins
                                 Monday at 8:00 AM.
                             </p>
 
-                            <p>
+                            <p data-cue-index="2">
                                 Students should prepare the required documents
+                            </p>
+
+                            <p data-cue-index="3">
                                 before visiting the enrollment office.
                             </p>
                         </div>
@@ -386,7 +540,7 @@
                 <!-- =============================================
                      03 MOTOR ACCESSIBILITY
                 ============================================== -->
-                <article class="demo-section">
+                <article class="demo-section" id="lab-motor">
 
                     <div class="demo-heading">
                         <span class="demo-number">03</span>
@@ -449,9 +603,15 @@
                                 class="keyboard-demo-area"
                                 id="keyboard-demo-area"
                             >
-                                <p class="try-label">
-                                    Press Tab through these buttons:
-                                </p>
+                                <div class="keyboard-meta-row">
+                                    <p class="try-label">
+                                        Press Tab through these buttons:
+                                    </p>
+
+                                    <span class="keyboard-step-badge" id="keyboard-step-badge">
+                                        Step 2 of 3
+                                    </span>
+                                </div>
 
                                 <div class="keyboard-buttons">
                                     <button
@@ -517,7 +677,7 @@
                 <!-- =============================================
                      04 COGNITIVE ACCESSIBILITY
                 ============================================== -->
-                <article class="demo-section">
+                <article class="demo-section" id="lab-cognitive">
 
                     <div class="demo-heading">
                         <span class="demo-number">04</span>
@@ -549,9 +709,22 @@
                                 authentication input parameter.
                             </p>
 
-                            <button type="button" class="button muted-button">
-                                Retry
-                            </button>
+                            <div class="cognitive-actions">
+                                <button
+                                    type="button"
+                                    class="button muted-button"
+                                    id="poor-retry-btn"
+                                >
+                                    Retry
+                                </button>
+                            </div>
+
+                            <p
+                                class="cognitive-feedback"
+                                id="poor-feedback"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
                         </div>
 
 
@@ -565,11 +738,57 @@
                                 If you forgot your password, you can reset it.
                             </p>
 
-                            <button type="button" class="button primary-button">
-                                Try Again
-                            </button>
+                            <div class="cognitive-actions">
+                                <button
+                                    type="button"
+                                    class="button primary-button"
+                                    id="good-try-btn"
+                                >
+                                    Try Again
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="button secondary-button"
+                                    id="good-reset-btn"
+                                >
+                                    Reset Password
+                                </button>
+                            </div>
+
+                            <p
+                                class="cognitive-feedback"
+                                id="good-feedback"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
                         </div>
 
+                    </div>
+
+                    <div class="cognitive-summary-bar">
+                        <button
+                            type="button"
+                            class="button secondary-button"
+                            id="cognitive-compare-toggle"
+                            aria-expanded="false"
+                            aria-controls="cognitive-compare-details"
+                        >
+                            What makes the second message clearer?
+                        </button>
+
+                        <div
+                            class="explanation-box"
+                            id="cognitive-compare-details"
+                            hidden
+                        >
+                            <strong>Three Cognitive Design Improvements:</strong>
+                            <ul>
+                                <li>Uses everyday language instead of system error codes.</li>
+                                <li>Identifies which inputs to check (email and password).</li>
+                                <li>Provides a direct recovery path (Reset Password).</li>
+                            </ul>
+                        </div>
                     </div>
                 </article>
 
@@ -577,7 +796,7 @@
                 <!-- =============================================
                      05 MOTION ACCESSIBILITY
                 ============================================== -->
-                <article class="demo-section">
+                <article class="demo-section" id="lab-motion">
 
                     <div class="demo-heading">
                         <span class="demo-number">05</span>
@@ -647,8 +866,8 @@
                                 class="motion-object"
                                 id="motion-object"
                             >
-                                <span aria-hidden="true">A</span>
-                                <strong>AccessEase</strong>
+                                <span aria-hidden="true">IA</span>
+                                <strong>InteractAble</strong>
                             </div>
 
                             <div
@@ -687,7 +906,7 @@
                 <!-- =============================================
                      06 ETHICAL ACCESSIBILITY
                 ============================================== -->
-                <article class="demo-section">
+                <article class="demo-section" id="lab-ethical">
 
                     <div class="demo-heading">
                         <span class="demo-number">06</span>
@@ -710,10 +929,30 @@
 
 
                     <div class="ethical-intro">
-                        <p>
-                            Explore the scenarios below and compare a poor
-                            approach with a more responsible design decision.
-                        </p>
+                        <div>
+                            <p>
+                                Explore the scenarios below and compare a poor
+                                approach with a more responsible design decision.
+                            </p>
+
+                            <p
+                                class="ethical-progress"
+                                id="ethical-progress"
+                                role="status"
+                                aria-live="polite"
+                            >
+                                Explored: 0 of 5 scenarios
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="button secondary-button"
+                            id="ethical-toggle-all"
+                            aria-pressed="false"
+                        >
+                            Show All Explanations
+                        </button>
                     </div>
 
 
@@ -1023,6 +1262,10 @@
                             <li>Captions for audio and video</li>
                             <li>Readable text and contrast</li>
                         </ul>
+
+                        <a href="#lab-visual" class="text-link pour-link">
+                            Try Visual &amp; Hearing Labs →
+                        </a>
                     </article>
 
 
@@ -1040,6 +1283,10 @@
                             <li>Visible keyboard focus</li>
                             <li>Usable navigation</li>
                         </ul>
+
+                        <a href="#lab-motor" class="text-link pour-link">
+                            Try Motor &amp; Motion Labs →
+                        </a>
                     </article>
 
 
@@ -1057,6 +1304,10 @@
                             <li>Clear error messages</li>
                             <li>Consistent navigation</li>
                         </ul>
+
+                        <a href="#lab-cognitive" class="text-link pour-link">
+                            Try Cognitive Lab →
+                        </a>
                     </article>
 
 
@@ -1074,8 +1325,85 @@
                             <li>Correct labels</li>
                             <li>Compatible controls</li>
                         </ul>
+
+                        <a href="#settings" class="text-link pour-link">
+                            Explore Settings &amp; Ethics →
+                        </a>
                     </article>
 
+                </div>
+
+
+                <div class="pour-quiz" id="pour-quiz">
+                    <div class="pour-quiz-header">
+                        <div>
+                            <p class="demo-label">Quick Knowledge Check</p>
+                            <h3>Match the barrier to the POUR principle</h3>
+                        </div>
+
+                        <p
+                            class="pour-quiz-score"
+                            id="pour-quiz-score"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Score: 0 / 4 answered
+                        </p>
+                    </div>
+
+                    <div class="pour-quiz-grid">
+                        <fieldset class="quiz-item" data-answer="Perceivable">
+                            <legend>
+                                1. A tutorial video has no captions or transcript for users who cannot hear audio.
+                            </legend>
+                            <div class="quiz-options">
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Perceivable">Perceivable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Operable">Operable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Understandable">Understandable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Robust">Robust</button>
+                            </div>
+                            <p class="quiz-feedback" role="status" aria-live="polite"></p>
+                        </fieldset>
+
+                        <fieldset class="quiz-item" data-answer="Operable">
+                            <legend>
+                                2. A dropdown menu can only be opened by hovering a mouse and ignores Tab or Enter.
+                            </legend>
+                            <div class="quiz-options">
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Perceivable">Perceivable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Operable">Operable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Understandable">Understandable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Robust">Robust</button>
+                            </div>
+                            <p class="quiz-feedback" role="status" aria-live="polite"></p>
+                        </fieldset>
+
+                        <fieldset class="quiz-item" data-answer="Understandable">
+                            <legend>
+                                3. A sign-in form shows "Error 0x004-A7" without explaining what to fix.
+                            </legend>
+                            <div class="quiz-options">
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Perceivable">Perceivable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Operable">Operable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Understandable">Understandable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Robust">Robust</button>
+                            </div>
+                            <p class="quiz-feedback" role="status" aria-live="polite"></p>
+                        </fieldset>
+
+                        <fieldset class="quiz-item" data-answer="Robust">
+                            <legend>
+                                4. A custom toggle uses a generic &lt;div&gt; with no role or state, so screen readers miss it.
+                            </legend>
+                            <div class="quiz-options">
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Perceivable">Perceivable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Operable">Operable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Understandable">Understandable</button>
+                                <button type="button" class="button secondary-button quiz-option" data-choice="Robust">Robust</button>
+                            </div>
+                            <p class="quiz-feedback" role="status" aria-live="polite"></p>
+                        </fieldset>
+                    </div>
                 </div>
 
 
@@ -1083,7 +1411,7 @@
                     <strong>Prototype Note</strong>
 
                     <p>
-                        AccessEase demonstrates selected accessibility concepts.
+                        InteractAble demonstrates selected accessibility concepts.
                         Formal WCAG evaluation and assistive technology testing
                         would still be required before claiming compliance.
                     </p>
@@ -1180,6 +1508,70 @@
                             <input
                                 type="checkbox"
                                 id="contrast-toggle"
+                            >
+
+                            <span
+                                class="switch"
+                                aria-hidden="true"
+                            ></span>
+                        </label>
+
+                    </div>
+
+
+                    <!-- Readable Text Spacing -->
+                    <div class="setting-row">
+
+                        <div class="setting-information">
+                            <h3>Readable Text Spacing</h3>
+
+                            <p>
+                                Increases line height and letter spacing to make
+                                paragraphs easier to scan and read.
+                            </p>
+                        </div>
+
+
+                        <label class="switch-control">
+                            <span class="switch-label">
+                                Enable readable spacing
+                            </span>
+
+                            <input
+                                type="checkbox"
+                                id="spacing-toggle"
+                            >
+
+                            <span
+                                class="switch"
+                                aria-hidden="true"
+                            ></span>
+                        </label>
+
+                    </div>
+
+
+                    <!-- Underline Links -->
+                    <div class="setting-row">
+
+                        <div class="setting-information">
+                            <h3>Underline Links</h3>
+
+                            <p>
+                                Keeps interactive links underlined so navigation
+                                cues do not rely on color alone.
+                            </p>
+                        </div>
+
+
+                        <label class="switch-control">
+                            <span class="switch-label">
+                                Always underline links
+                            </span>
+
+                            <input
+                                type="checkbox"
+                                id="underline-links-toggle"
                             >
 
                             <span
@@ -1294,49 +1686,497 @@
                         </p>
                     </article>
 
+
+                    <article class="mobile-principle">
+                        <span class="card-number">05</span>
+                        <h3>Thumb-Friendly Reach</h3>
+
+                        <p>
+                            Frequent actions should sit within comfortable
+                            one-handed thumb reach rather than distant corners.
+                        </p>
+                    </article>
+
+
+                    <article class="mobile-principle">
+                        <span class="card-number">06</span>
+                        <h3>Readable Text &amp; Inputs</h3>
+
+                        <p>
+                            Mobile forms should use legible font sizes and
+                            appropriate input modes so the right keypad opens.
+                        </p>
+                    </article>
+
                 </div>
 
 
-                <div class="device-demo">
+                <div class="device-demo" id="mobile-simulator">
 
                     <div class="device-demo-content">
-                        <p class="demo-label">Responsive Example</p>
+                        <p class="demo-label">01 • Responsive, Touch &amp; Feedback Simulator</p>
 
-                        <h3>Resize your browser window.</h3>
+                        <h3>Compare layout, navigation, and touch targets.</h3>
 
                         <p>
-                            Make the browser narrower and observe how the
-                            navigation, cards, text, and sections reorganize
-                            themselves for smaller screens.
+                            Switch between Mobile, Tablet, and Desktop layouts,
+                            toggle the collapsible menu inside the preview, or
+                            test a 24×24 px target against a 48×48 px button
+                            with live system feedback.
                         </p>
 
-                        <p class="device-tip">
-                            Tip: On a computer, slowly drag the edge of your
-                            browser window inward.
+                        <p class="viewport-readout">
+                            Live browser width:
+                            <strong id="viewport-width-readout">Desktop</strong>
                         </p>
-                    </div>
 
-
-                    <div class="phone-mockup" aria-hidden="true">
-                        <div class="phone-speaker"></div>
-
-                        <div class="phone-screen">
-                            <div class="phone-header">
-                                AccessEase
+                        <div class="device-controls">
+                            <div class="device-control-group">
+                                <span class="device-control-label">Preview layout</span>
+                                <div class="device-btn-row" role="group" aria-label="Preview layout mode">
+                                    <button
+                                        type="button"
+                                        class="button primary-button preview-layout-btn is-selected"
+                                        data-preview-layout="mobile"
+                                        aria-pressed="true"
+                                    >
+                                        Mobile (375px)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="button secondary-button preview-layout-btn"
+                                        data-preview-layout="tablet"
+                                        aria-pressed="false"
+                                    >
+                                        Tablet (768px)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="button secondary-button preview-layout-btn"
+                                        data-preview-layout="desktop"
+                                        aria-pressed="false"
+                                    >
+                                        Desktop (2 Cols)
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="phone-hero-block"></div>
-                            <div class="phone-line long"></div>
-                            <div class="phone-line"></div>
-
-                            <div class="phone-card"></div>
-                            <div class="phone-card"></div>
-
-                            <div class="phone-action">
-                                Continue
+                            <div class="device-control-group">
+                                <span class="device-control-label">Touch target size</span>
+                                <div class="device-btn-row" role="group" aria-label="Touch target size mode">
+                                    <button
+                                        type="button"
+                                        class="button secondary-button touch-target-btn"
+                                        data-touch-size="small"
+                                        aria-pressed="false"
+                                    >
+                                        Small (24×24 px)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="button primary-button touch-target-btn is-selected"
+                                        data-touch-size="accessible"
+                                        aria-pressed="true"
+                                    >
+                                        Accessible (48×48 px)
+                                    </button>
+                                </div>
                             </div>
                         </div>
+
+                        <p class="device-tip">
+                            Tip: Try opening <strong>☰ Menu</strong> and tapping
+                            <strong>Save &amp; Continue</strong> inside the
+                            device screen to see mobile feedback in action.
+                        </p>
                     </div>
+
+
+                    <div class="device-preview-stage">
+                        <div class="phone-mockup" id="device-mockup" data-layout="mobile">
+                            <div class="phone-speaker" aria-hidden="true"></div>
+
+                            <div class="phone-screen">
+                                <div class="phone-header">
+                                    <span>InteractAble</span>
+
+                                    <button
+                                        type="button"
+                                        class="phone-nav-chip"
+                                        id="phone-nav-chip"
+                                        aria-expanded="false"
+                                        aria-controls="phone-mini-drawer"
+                                    >
+                                        ☰ Menu
+                                    </button>
+
+                                    <div class="phone-inline-nav" aria-hidden="true">
+                                        <span>Home</span>
+                                        <span>Lab</span>
+                                        <span>WCAG</span>
+                                    </div>
+                                </div>
+
+                                <div class="phone-mini-drawer" id="phone-mini-drawer" hidden>
+                                    <span>Home</span>
+                                    <span>Accessibility Lab</span>
+                                    <span>Settings</span>
+                                </div>
+
+                                <div class="phone-hero-block" aria-hidden="true">
+                                    <span class="phone-mini-title"></span>
+                                    <span class="phone-mini-sub"></span>
+                                </div>
+
+                                <div class="phone-cards-preview" id="phone-cards-preview">
+                                    <div class="phone-card">
+                                        <strong>Card 1</strong>
+                                        <span>Readable content</span>
+                                    </div>
+                                    <div class="phone-card">
+                                        <strong>Card 2</strong>
+                                        <span>No horizontal scroll</span>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="phone-toast"
+                                    id="phone-toast"
+                                    role="status"
+                                    aria-live="polite"
+                                    hidden
+                                >
+                                    ✓ Saved cleanly
+                                </div>
+
+                                <div class="phone-action-area">
+                                    <button
+                                        type="button"
+                                        class="phone-action touch-accessible"
+                                        id="phone-test-action"
+                                    >
+                                        Save &amp; Continue
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p
+                            class="status-message device-feedback"
+                            id="device-feedback"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Tap or activate "Save &amp; Continue" inside the device preview to test touch target and system feedback.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     MOBILE LAB 02: THUMB ZONE & ERGONOMICS
+                ============================================== -->
+                <div class="device-demo thumb-lab" id="mobile-thumb-lab">
+
+                    <div class="device-demo-content">
+                        <p class="demo-label">02 • One-Handed Thumb Ergonomics</p>
+
+                        <h3>Place key actions inside the thumb zone.</h3>
+
+                        <p>
+                            Most smartphone interactions happen one-handed. Select
+                            a grip below, then tap controls inside the phone to see
+                            which areas feel effortless versus hard to reach.
+                        </p>
+
+                        <div class="device-controls">
+                            <div class="device-control-group">
+                                <span class="device-control-label">How is the phone held?</span>
+                                <div class="device-btn-row" role="group" aria-label="One-handed grip mode">
+                                    <button
+                                        type="button"
+                                        class="button primary-button thumb-hand-btn is-selected"
+                                        data-thumb-hand="right"
+                                        aria-pressed="true"
+                                    >
+                                        Right Hand
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="button secondary-button thumb-hand-btn"
+                                        data-thumb-hand="left"
+                                        aria-pressed="false"
+                                    >
+                                        Left Hand
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="button secondary-button thumb-hand-btn"
+                                        data-thumb-hand="both"
+                                        aria-pressed="false"
+                                    >
+                                        Two Hands
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="device-control-group">
+                                <span class="device-control-label">Primary action placement</span>
+                                <div class="device-btn-row" role="group" aria-label="Primary action placement">
+                                    <button
+                                        type="button"
+                                        class="button primary-button thumb-placement-btn is-selected"
+                                        data-action-placement="bottom"
+                                        aria-pressed="true"
+                                    >
+                                        Bottom Bar (Recommended)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="button secondary-button thumb-placement-btn"
+                                        data-action-placement="top"
+                                        aria-pressed="false"
+                                    >
+                                        Top Corner (Harder)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="thumb-legend" aria-label="Reachability zone legend">
+                            <span class="zone-pill zone-easy">Easy • Natural arc</span>
+                            <span class="zone-pill zone-stretch">Stretch • Reachable</span>
+                            <span class="zone-pill zone-hard">Hard • Requires regrip</span>
+                        </div>
+                    </div>
+
+
+                    <div class="device-preview-stage">
+                        <div
+                            class="phone-mockup thumb-phone"
+                            id="thumb-phone"
+                            data-hand="right"
+                            data-placement="bottom"
+                        >
+                            <div class="phone-speaker" aria-hidden="true"></div>
+
+                            <div class="phone-screen thumb-screen">
+                                <div class="thumb-zone-overlay" aria-hidden="true">
+                                    <div class="thumb-arc-easy"></div>
+                                    <div class="thumb-arc-stretch"></div>
+                                </div>
+
+                                <div class="thumb-topbar">
+                                    <button
+                                        type="button"
+                                        class="thumb-ui-btn"
+                                        data-control-pos="top-left"
+                                        data-control-name="Back"
+                                    >
+                                        ← Back
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="thumb-ui-btn thumb-top-primary"
+                                        id="thumb-top-save"
+                                        data-control-pos="top-right"
+                                        data-control-name="Save"
+                                        hidden
+                                    >
+                                        Save
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="thumb-ui-btn"
+                                        id="thumb-top-info"
+                                        data-control-pos="top-right"
+                                        data-control-name="Options"
+                                    >
+                                        Options
+                                    </button>
+                                </div>
+
+                                <div class="thumb-middle-area">
+                                    <button
+                                        type="button"
+                                        class="thumb-ui-btn thumb-middle-btn"
+                                        data-control-pos="middle"
+                                        data-control-name="Search Content"
+                                    >
+                                        Search Content
+                                    </button>
+                                </div>
+
+                                <div class="thumb-bottombar">
+                                    <button
+                                        type="button"
+                                        class="thumb-ui-btn"
+                                        data-control-pos="bottom-left"
+                                        data-control-name="Home"
+                                    >
+                                        Home
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="thumb-ui-btn"
+                                        data-control-pos="bottom-center"
+                                        data-control-name="Explore"
+                                    >
+                                        Explore
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="thumb-ui-btn thumb-bottom-primary"
+                                        id="thumb-bottom-save"
+                                        data-control-pos="bottom-right"
+                                        data-control-name="Save"
+                                    >
+                                        Save
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p
+                            class="status-message device-feedback"
+                            id="thumb-zone-status"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Right-handed grip active: tap any button inside the phone to check its reachability zone.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     MOBILE LAB 03: REFLOW & MOBILE INPUTS
+                ============================================== -->
+                <div class="mobile-labs-grid" id="mobile-reflow-inputs">
+
+                    <article class="mobile-lab-card">
+                        <p class="demo-label">03 • Content Reflow</p>
+                        <h3>Avoid horizontal scrolling on small screens.</h3>
+                        <p>
+                            Fixed-width layouts force sideways panning. Responsive
+                            containers wrap text and cards cleanly within 320–375 px.
+                        </p>
+
+                        <div class="device-btn-row" role="group" aria-label="Content reflow mode">
+                            <button
+                                type="button"
+                                class="button secondary-button reflow-mode-btn"
+                                data-reflow-mode="fixed"
+                                aria-pressed="false"
+                            >
+                                Fixed Width (Poor)
+                            </button>
+                            <button
+                                type="button"
+                                class="button primary-button reflow-mode-btn is-selected"
+                                data-reflow-mode="responsive"
+                                aria-pressed="true"
+                            >
+                                Responsive Reflow (Better)
+                            </button>
+                        </div>
+
+                        <div
+                            class="reflow-viewport is-responsive"
+                            id="reflow-viewport"
+                            tabindex="0"
+                            aria-label="Simulated 260px mobile screen width"
+                        >
+                            <div class="reflow-content" id="reflow-content">
+                                <strong>Course Schedule</strong>
+                                <p>
+                                    Mobile HCI Lab meets Tuesday at 10:00 AM in Room 204. Bring your prototype checklist.
+                                </p>
+                                <div class="reflow-row">
+                                    <span>Module 1: Layout</span>
+                                    <span>Module 2: Touch</span>
+                                    <span>Module 3: Forms</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p
+                            class="status-message"
+                            id="reflow-status"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Responsive Reflow active: content fits inside the narrow viewport with zero horizontal scrolling.
+                        </p>
+                    </article>
+
+
+                    <article class="mobile-lab-card">
+                        <p class="demo-label">04 • Mobile Inputs &amp; Keyboards</p>
+                        <h3>Optimize form controls for touch &amp; virtual keypads.</h3>
+                        <p>
+                            Semantic input types trigger the right mobile keyboard,
+                            and 16 px+ font sizes prevent forced screen zoom.
+                        </p>
+
+                        <div class="device-btn-row" role="group" aria-label="Mobile input style mode">
+                            <button
+                                type="button"
+                                class="button secondary-button mobile-input-mode-btn"
+                                data-input-mode="poor"
+                                aria-pressed="false"
+                            >
+                                Generic Inputs (Poor)
+                            </button>
+                            <button
+                                type="button"
+                                class="button primary-button mobile-input-mode-btn is-selected"
+                                data-input-mode="optimized"
+                                aria-pressed="true"
+                            >
+                                Mobile-Optimized (Better)
+                            </button>
+                        </div>
+
+                        <div class="mobile-input-sandbox is-optimized" id="mobile-input-sandbox">
+                            <div class="mobile-field-group">
+                                <label for="demo-mobile-email">Email address</label>
+                                <input
+                                    type="email"
+                                    id="demo-mobile-email"
+                                    inputmode="email"
+                                    autocomplete="email"
+                                    placeholder="student@university.edu"
+                                >
+                            </div>
+
+                            <div class="mobile-field-group">
+                                <label for="demo-mobile-pin">6-digit verification code</label>
+                                <input
+                                    type="text"
+                                    id="demo-mobile-pin"
+                                    inputmode="numeric"
+                                    autocomplete="one-time-code"
+                                    placeholder="123456"
+                                >
+                            </div>
+                        </div>
+
+                        <p
+                            class="status-message"
+                            id="mobile-input-status"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Optimized mode: 48 px tall inputs, 16 px font, type="email" and inputmode="numeric" enabled. Focus a field to inspect.
+                        </p>
+                    </article>
 
                 </div>
 
@@ -1364,7 +2204,7 @@
 
                 <div class="feedback-layout">
 
-                    <form class="feedback-form" id="feedback-form">
+                    <form class="feedback-form" id="feedback-form" novalidate>
 
                         <div class="form-group">
                             <label for="feedback-name">
@@ -1526,7 +2366,7 @@
                         <h3>Initial Interactive Prototype</h3>
 
                         <p>
-                            AccessEase currently demonstrates selected
+                            InteractAble currently demonstrates selected
                             accessibility and mobile design concepts.
                         </p>
 
@@ -1555,15 +2395,50 @@
                         <div>
                             <p class="demo-label">Local Prototype Data</p>
                             <h3>Saved Feedback</h3>
+                            <p class="saved-feedback-summary" id="saved-feedback-summary"></p>
                         </div>
 
-                        <button
-                            type="button"
-                            class="button secondary-button"
-                            id="clear-feedback"
-                        >
-                            Clear Feedback
-                        </button>
+                        <div class="saved-feedback-actions">
+                            <button
+                                type="button"
+                                class="button secondary-button"
+                                id="export-feedback"
+                            >
+                                Export JSON
+                            </button>
+
+                            <button
+                                type="button"
+                                class="button secondary-button"
+                                id="clear-feedback"
+                            >
+                                Clear Feedback
+                            </button>
+                        </div>
+                    </div>
+
+                    <div
+                        class="clear-confirm-banner"
+                        id="clear-confirm-banner"
+                        hidden
+                    >
+                        <p>Clear all locally saved prototype feedback?</p>
+                        <div class="clear-confirm-actions">
+                            <button
+                                type="button"
+                                class="button primary-button"
+                                id="confirm-clear-feedback"
+                            >
+                                Confirm Clear
+                            </button>
+                            <button
+                                type="button"
+                                class="button secondary-button"
+                                id="cancel-clear-feedback"
+                            >
+                                Cancel
+                            </button>
+                        </div>
                     </div>
 
                     <div
@@ -1585,7 +2460,7 @@
         <div class="container footer-content">
 
             <div>
-                <strong>AccessEase</strong>
+                <strong>InteractAble</strong>
 
                 <p>
                     An educational HCI prototype for accessibility and
@@ -1594,7 +2469,7 @@
             </div>
 
             <p>
-                © <span id="current-year"></span> AccessEase
+                © <span id="current-year"></span> InteractAble
             </p>
 
         </div>
